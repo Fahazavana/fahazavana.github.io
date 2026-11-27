@@ -33,9 +33,9 @@
 <meta property="og:url" content="{{ $url }}" />
 <meta property="og:image" content="{{ $image }}" />
 <meta property="og:site_name" content="{{ $siteTitle }}" />
-<meta property="og:locale" content="{{ replace (or .Site.Language.LanguageCode .Site.Language.Lang) "-" "_" }}" />
+<meta property="og:locale" content="{{ replace (or .Site.Language.Locale .Site.Language.Lang) "-" "_" }}" />
 {{ range .Translations }}
-<meta property="og:locale:alternate" content="{{ replace (or .Language.LanguageCode .Language.Lang) "-" "_" }}" />
+<meta property="og:locale:alternate" content="{{ replace (or .Language.Locale .Language.Lang) "-" "_" }}" />
 {{ end }}
 
 <meta name="twitter:card" content="summary_large_image" />
@@ -46,10 +46,10 @@
 
 {{/* .AllTranslations includes the current page, so each language is emitted exactly once. */}}
 {{ range .AllTranslations }}
-<link rel="alternate" href="{{ .Permalink }}" hreflang="{{ or .Language.LanguageCode .Language.Lang }}" />
+<link rel="alternate" href="{{ .Permalink }}" hreflang="{{ or .Language.Locale .Language.Lang }}" />
 {{ end }}
-{{/* x-default points to the default content language (.Sites is ordered by weight; index 0 is the default) version of this page, consistently across languages. */}}
-{{ $default := (index .Sites 0).Language.Lang }}
+{{/* x-default points to the default content language (hugo.Sites is ordered by weight; index 0 is the default) version of this page, consistently across languages. */}}
+{{ $default := (index hugo.Sites 0).Language.Lang }}
 {{ range .AllTranslations }}
 {{ if eq .Language.Lang $default }}
 <link rel="alternate" href="{{ .Permalink }}" hreflang="x-default" />

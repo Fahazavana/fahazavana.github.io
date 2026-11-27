@@ -1,5 +1,5 @@
 {{ $lang := .Site.Language.Lang }}
-{{ $education := index .Site.Data.home $lang "education" }}
+{{ $education := index hugo.Data.home $lang "education" }}
 
 {{ if and $education (or (not (isset $education "enable")) $education.enable) }}
 <section id="education" class="bg-surface py-10 transition-colors duration-300 md:py-12">
@@ -8,10 +8,9 @@
       <h2 class="section-title text-3xl font-bold text-foreground">
         {{ $education.title | default "Education" }}
       </h2>
-      <p class="eyebrow-copy">{{ T "educationIntro" }}</p>
     </div>
 
-    <div class="timeline relative mx-auto max-w-4xl">
+    <div class="timeline relative mx-auto">
       <div class="timeline-line"></div>
 
       <ul class="space-y-6 pl-8 sm:space-y-8 md:space-y-6 md:pl-0">

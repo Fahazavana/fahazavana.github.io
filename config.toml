@@ -4,6 +4,9 @@ defaultContentLanguage = "en"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
+[security.exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+
 [build]
   [build.buildStats]
     enable = true
@@ -23,8 +26,8 @@ disableKinds = ["taxonomy", "term"]
 [languages]
   [languages.en]
     disabled = false
-    languageName = "English"
-    languageCode = "en-GB"
+    label = "English"
+    locale = "en-GB"
     weight = 1
     [[languages.en.menu.main]]
       name = "Home"
@@ -57,8 +60,8 @@ disableKinds = ["taxonomy", "term"]
 
   [languages.fr]
     disabled = false
-    languageName = "French"
-    languageCode = "fr-FR"
+    label = "French"
+    locale = "fr-FR"
     weight = 2
     [[languages.fr.menu.main]]
       name = "Accueil"

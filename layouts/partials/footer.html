@@ -13,6 +13,9 @@
 				{{ T "copyrightText" | safeHTML }}
 				<span id="current-year"></span>
 			</p>
+			{{ with os.Getenv "HUGO_DEPLOYED_AT" }}
+			<p class="mt-2 text-xs text-muted">{{ T "lastUpdated" }} <time datetime="{{ . }}">{{ time.Format "2 Jan 2006, 15:04 UTC" (time.AsTime .) }}</time></p>
+			{{ end }}
 		</div>
 	</div>
 </footer>

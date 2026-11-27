@@ -2,36 +2,17 @@
   const contactForm = document.getElementById("contactform");
   const submitButton = document.getElementById("send-msg");
   const submitIcon = document.getElementById("send-icon");
-  const modal = document.getElementById("modal");
-  const modalMessage = document.getElementById("modal-message");
-  const modalCloseButton = document.getElementById("modal-close-btn");
-  const modalContent = document.getElementById("modal-content");
+  const status = document.getElementById("contact-status");
 
   if (!contactForm) {
     return;
   }
 
-  const showModal = (message) => {
-    if (!modal || !modalMessage || !modalContent) return;
-
-    modalMessage.textContent = message;
-    modal.classList.remove("hidden");
-
-    setTimeout(() => {
-      modalContent.classList.remove("-translate-y-10", "scale-95");
-      modalContent.classList.add("translate-y-0", "scale-100");
-    }, 10);
-  };
-
-  const hideModal = () => {
-    if (!modal || !modalContent) return;
-
-    modalContent.classList.add("-translate-y-10", "scale-95");
-    modalContent.classList.remove("translate-y-0", "scale-100");
-
-    setTimeout(() => {
-      modal.classList.add("hidden");
-    }, 300);
+  const showStatus = (message, isError = false) => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove("hidden", "text-danger", "text-muted");
+    status.classList.add(isError ? "text-danger" : "text-muted");
   };
 
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -94,11 +75,6 @@
     return { isValid, firstInvalidInput };
   };
 
-  modalCloseButton?.addEventListener("click", hideModal);
-  modal?.addEventListener("click", (event) => {
-    if (event.target === modal) hideModal();
-  });
-
   [contactForm.querySelector("input[type='text']"), contactForm.querySelector("input[type='email']"), contactForm.querySelector("textarea")]
     .filter(Boolean)
     .forEach((input) => {
@@ -114,6 +90,7 @@
 
     const { isValid, firstInvalidInput } = validateContactForm(nameInput, emailInput, messageInput);
     if (!isValid) {
+      status?.classList.add("hidden");
       firstInvalidInput?.focus();
       return;
     }
@@ -123,11 +100,12 @@
     const errorMessage = contactForm.dataset.errorMessage || "Sorry! Something went wrong.";
 
     if (!formAction) {
-      showModal(errorMessage);
+      showStatus(errorMessage, true);
       return;
     }
 
     submitButton.disabled = true;
+    showStatus(contactForm.dataset.sendingMessage || "Sending…");
     if (submitIcon) {
       submitIcon.classList.remove("fa-paper-plane");
       submitIcon.classList.add("fa-spinner", "fa-spin");
@@ -139,12 +117,12 @@
       body: new FormData(contactForm),
     })
       .then(() => {
-        showModal(successMessage);
+        showStatus(successMessage);
         contactForm.reset();
         [nameInput, emailInput, messageInput].forEach((input) => clearFieldError(input));
       })
       .catch(() => {
-        showModal(errorMessage);
+        showStatus(errorMessage, true);
       })
       .finally(() => {
         submitButton.disabled = false;

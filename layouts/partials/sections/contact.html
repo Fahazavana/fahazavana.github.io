@@ -1,69 +1,76 @@
-{{ with .Site.Data.home.contact }}
+{{ with hugo.Data.home.contact }}
 {{ if .enable }}
 <section id="contact" class="bg-background py-12 transition-colors duration-300 md:py-16">
   <div class="container mx-auto px-4">
-    <div class="mx-auto max-w-xl">
+    <div class="mx-auto max-w-2xl">
       <div class="mb-8 text-center">
         <h2 class="section-title text-3xl font-bold text-foreground">{{ T "contactMe" }}</h2>
         <p class="eyebrow-copy">{{ T "contactIntro" }}</p>
       </div>
-      <div class="card p-6">
+      <div class="card p-6 sm:p-8">
         <form
           id="contactform"
           method="post"
-          class="space-y-5"
+          class="space-y-6"
           novalidate
           data-form-action="{{ .form_action }}"
           data-success-message="{{ T "contactFormSuccess" }}"
+          data-sending-message="{{ T "contactFormSending" }}"
           data-error-message="{{ T "contactFormError" }}"
           data-name-required="{{ T "formNameRequired" }}"
           data-email-invalid="{{ T "formEmailInvalid" }}"
           data-message-required="{{ T "formMessageRequired" }}"
         >
-          <div>
-            <label for="{{ .fields.name }}" class="block text-left text-sm font-medium text-muted">{{ T "formNameLabel" }}</label>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="{{ .fields.name }}" class="block text-left text-sm font-semibold text-foreground">{{ T "formNameLabel" }}</label>
             <input
               type="text"
               name="{{ .fields.name }}"
               id="{{ .fields.name }}"
               required
+              autocomplete="name"
               placeholder='{{ T "formNamePlaceholder" }}'
               aria-describedby="{{ .fields.name }}-error"
-              class="mt-1 block w-full rounded-md border border-border bg-elevated px-3 py-2 text-foreground placeholder:text-[color:var(--muted)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm"
+              class="contact-field mt-2 block w-full rounded-lg border border-border bg-elevated px-4 py-3 text-foreground placeholder:text-[color:var(--muted)]"
             />
-            <p id="{{ .fields.name }}-error" class="mt-2 hidden text-left text-sm text-danger"></p>
-          </div>
+              <p id="{{ .fields.name }}-error" class="mt-2 hidden text-left text-sm text-danger"></p>
+            </div>
 
-          <div>
-            <label for="{{ .fields.email }}" class="block text-left text-sm font-medium text-muted">{{ T "formEmailLabel" }}</label>
+            <div>
+              <label for="{{ .fields.email }}" class="block text-left text-sm font-semibold text-foreground">{{ T "formEmailLabel" }}</label>
             <input
               type="email"
               name="{{ .fields.email }}"
               id="{{ .fields.email }}"
               required
+              autocomplete="email"
+              inputmode="email"
               placeholder='{{ T "formEmailPlaceholder" }}'
               aria-describedby="{{ .fields.email }}-error"
-              class="mt-1 block w-full rounded-md border border-border bg-elevated px-3 py-2 text-foreground placeholder:text-[color:var(--muted)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm"
+              class="contact-field mt-2 block w-full rounded-lg border border-border bg-elevated px-4 py-3 text-foreground placeholder:text-[color:var(--muted)]"
             />
-            <p id="{{ .fields.email }}-error" class="mt-2 hidden text-left text-sm text-danger"></p>
+              <p id="{{ .fields.email }}-error" class="mt-2 hidden text-left text-sm text-danger"></p>
+            </div>
           </div>
 
           <div>
-            <label for="{{ .fields.message }}" class="block text-left text-sm font-medium text-muted">{{ T "formMessageLabel" }}</label>
+            <label for="{{ .fields.message }}" class="block text-left text-sm font-semibold text-foreground">{{ T "formMessageLabel" }}</label>
             <textarea
               name="{{ .fields.message }}"
               id="{{ .fields.message }}"
-              rows="5"
+              rows="6"
               required
               placeholder='{{ T "formMessagePlaceholder" }}'
               aria-describedby="{{ .fields.message }}-error"
-              class="mt-1 block w-full rounded-md border border-border bg-elevated px-3 py-2 text-foreground placeholder:text-[color:var(--muted)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm"
+              class="contact-field mt-2 block w-full resize-y rounded-lg border border-border bg-elevated px-4 py-3 text-foreground placeholder:text-[color:var(--muted)]"
             ></textarea>
             <p id="{{ .fields.message }}-error" class="mt-2 hidden text-left text-sm text-danger"></p>
           </div>
 
-          <div class="text-center">
-            <button id="send-msg" type="submit" class="btn btn-primary px-6 py-3">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p id="contact-status" class="hidden text-sm" role="status" aria-live="polite"></p>
+            <button id="send-msg" type="submit" class="btn btn-primary w-full px-6 py-3 sm:ml-auto sm:w-auto disabled:cursor-wait disabled:opacity-60">
               {{ T "formSendButton" }} <i class="fas fa-paper-plane ml-2" id="send-icon" aria-hidden="true"></i>
             </button>
           </div>

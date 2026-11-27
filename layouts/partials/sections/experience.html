@@ -1,5 +1,5 @@
 {{ $lang := .Site.Language.Lang }}
-{{ $experience := index .Site.Data.home $lang "experience" }}
+{{ $experience := index hugo.Data.home $lang "experience" }}
 
 {{ if and $experience (or (not (isset $experience "enable")) $experience.enable) }}
 <section id="experience" class="bg-background py-10 transition-colors duration-300 md:py-12">
@@ -8,10 +8,9 @@
         <h2 class="section-title text-3xl font-bold text-foreground">
           {{ $experience.title | default "Experience" }}
         </h2>
-        <p class="eyebrow-copy">{{ T "experienceIntro" }}</p>
       </div>
 
-      <div class="timeline relative mx-auto max-w-4xl">
+      <div class="timeline relative mx-auto">
         <div class="timeline-line"></div>
 
         <ul class="space-y-6 pl-8 sm:space-y-8 md:space-y-6 md:pl-0">

@@ -176,8 +176,8 @@ article a:hover {
 .timeline-line {
     display: block;
     position: absolute;
-    left: .65rem;
-    top: .35rem;
+    left: calc(.7875rem - 1.5px);
+    top: .9375rem;
     bottom: .35rem;
     width: 3px;
     background: linear-gradient(180deg, rgba(var(--primary-rgb), .18), rgba(var(--primary-rgb), .62), rgba(var(--primary-rgb), .18));
@@ -187,7 +187,8 @@ article a:hover {
 
 @media (min-width: 768px) {
     .timeline-line {
-        left: 12.4rem;
+        left: calc(12.4rem - 1.5px);
+        top: 1.4375rem;
     }
 }
 
@@ -339,6 +340,24 @@ article a:hover {
 }
 
 /* Base card design */
+.contact-field {
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.contact-field:hover {
+    border-color: var(--primary);
+}
+
+.contact-field:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .18);
+}
+
+.contact-field[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
 .card {
     background-color: var(--elevated);
     border: 1px solid var(--border);

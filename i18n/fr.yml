@@ -18,14 +18,6 @@ technologiesUsed:
   other: "Technologies utilisées"
 contactMe:
   other: "Contactez-moi"
-experienceIntro:
-  other: "Un aperçu de mes expériences récentes autour de l'IA, des systèmes backend et de l'enseignement."
-educationIntro:
-  other: "Mon parcours académique entre mathématiques, apprentissage automatique et informatique."
-projectsIntro:
-  other: "Une sélection de travaux qui reflètent mes intérêts actuels en recherche et en ingénierie."
-publicationsIntro:
-  other: "Publications et présentations mises en valeur avec des résumés courts et lisibles."
 contactIntro:
   other: "Si vous souhaitez collaborer, discuter de recherche ou simplement échanger, je serai ravi de vous lire."
 readPublication:
@@ -61,7 +53,9 @@ notificationTitle:
 closeButtonLabel:
   other: "OK"
 contactFormSuccess:
-  other: "Merci, votre message a bien été envoyé."
+  other: "Votre message a été soumis. Merci de m'avoir contacté !"
+contactFormSending:
+  other: "Envoi de votre message…"
 contactFormError:
   other: "Désolé, une erreur est survenue."
 postedOn:
@@ -70,3 +64,5 @@ blogEmptyState:
   other: "Aucun article n'a encore été publié."
 copyrightText:
   other: "Jean Lucien Randrianantenaina ©"
+lastUpdated:
+  other: "Dernière mise à jour :"

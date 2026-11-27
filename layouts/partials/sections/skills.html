@@ -1,5 +1,5 @@
 {{ $lang := .Site.Language.Lang }}
-{{ $skills := index .Site.Data.home $lang "skills" }}
+{{ $skills := index hugo.Data.home $lang "skills" }}
 
 {{ if and $skills $skills.items }}
 <section id="skills" class="bg-surface py-10 transition-colors duration-300">

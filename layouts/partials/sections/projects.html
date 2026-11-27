@@ -1,11 +1,10 @@
 {{ $lang := .Site.Language.Lang }}
-{{ with index .Site.Data.home $lang "projects" }}
+{{ with index hugo.Data.home $lang "projects" }}
 {{ if .enable }}
 <section id="projects" class="bg-surface py-12 transition-colors duration-300 md:py-16">
   <div class="container mx-auto px-4">
     <div class="mb-12 text-center">
       <h2 class="section-title text-3xl font-bold text-foreground">{{ .title }}</h2>
-      <p class="eyebrow-copy">{{ T "projectsIntro" }}</p>
     </div>
     <div class="flex flex-wrap -mx-4">
       {{ range $item := .items }}

@@ -17,7 +17,7 @@
 	{{ end }}
 	<meta name="color-scheme" content="light dark" />
 	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-	{{ partialCached "css.html" . }}
+	{{ partial "css.html" . }}
 	{{/* Third-party stylesheets (Font Awesome) loaded async so they don't block first paint. */}}
 	{{ range .Site.Params.plugins.css }}
 	<link rel="stylesheet" href="{{ .link | relURL }}" media="print" onload="this.media='all'" />

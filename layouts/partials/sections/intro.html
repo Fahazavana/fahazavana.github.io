@@ -1,5 +1,5 @@
 {{ $lang := .Site.Language.Lang }}
-{{ $intro := index .Site.Data.home $lang "intro" }}
+{{ $intro := index hugo.Data.home $lang "intro" }}
 
 <header id="home" class="relative flex min-h-[78vh] items-center py-20 pt-32 md:pt-24">
   <canvas id="particle" class="absolute inset-0 z-0 hidden h-full w-full md:block" aria-hidden="true"></canvas>
